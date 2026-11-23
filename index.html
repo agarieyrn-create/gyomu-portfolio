@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>業務改善とWebアプリ制作｜制作事例</title>
+<meta name="description" content="予約・問診・帳票・LINE連携・ファイル整理・SNS運用など、業務の手作業を仕組みにしたWebアプリの制作事例を、画面と考え方といっしょに掲載しています。">
+<link rel="canonical" href="https://agarieyrn-create.github.io/gyomu-portfolio/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="業務改善とWebアプリ制作｜制作事例">
+<meta property="og:description" content="予約・問診・帳票・LINE連携・ファイル整理・SNS運用など、業務の手作業を仕組みにしたWebアプリの制作事例を、画面と考え方といっしょに掲載しています。">
+<meta property="og:url" content="https://agarieyrn-create.github.io/gyomu-portfolio/">
+<meta property="og:image" content="https://agarieyrn-create.github.io/gyomu-portfolio/ogp.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231d1c1a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d1c1a;--paper:#f8f6f1;--mute:#67625a;--line:#d9d4c8;--accent:#b3401f;--gutter:24px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Noto Sans JP",sans-serif;color:var(--ink);background:var(--paper);line-height:1.95;font-size:16px;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:"Noto Serif JP",serif;line-height:1.5;text-wrap:balance}
+.wrap{max-width:1080px;margin:0 auto;padding:0 var(--gutter)}
+
+/* header */
+header{border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:10}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.brand{font-family:"Noto Serif JP",serif;font-weight:700;font-size:16px;letter-spacing:.04em;text-decoration:none}
+header nav{display:flex;gap:28px}
+header nav a{font-size:13px;color:var(--mute);text-decoration:none}
+header nav a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+
+/* hero */
+.hero{padding:112px 0 72px}
+.hero h1{font-size:clamp(30px,4.6vw,54px);font-weight:700;line-height:1.45;max-width:15em}
+.hero .lead{margin-top:32px;max-width:34em}
+.meta{margin-top:56px;border-top:1px solid var(--ink)}
+.meta div{display:grid;grid-template-columns:140px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.meta dt{color:var(--mute);font-size:14px}
+
+/* sections */
+section.sec{padding:96px 0;border-top:1px solid var(--line)}
+.label{font-size:13px;color:var(--mute);letter-spacing:.1em;margin-bottom:14px}
+h2{font-size:clamp(24px,3.2vw,36px);font-weight:700}
+.two{display:grid;grid-template-columns:4fr 7fr;gap:72px}
+.prose p+p{margin-top:1.4em}
+.prose{max-width:36em}
+
+/* works index */
+.note{margin-top:20px;font-size:14px;color:var(--mute);max-width:40em}
+.index{list-style:none;margin-top:40px;border-top:1px solid var(--ink)}
+.index a{display:grid;grid-template-columns:48px 1fr auto;gap:16px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.index a:hover b{text-decoration:underline;text-underline-offset:4px}
+.index .no{font-size:14px;color:var(--accent);font-weight:700}
+.index b{font-weight:500;font-size:17px}
+.index small{font-size:13px;color:var(--mute)}
+
+/* case */
+.case{padding:96px 0 24px;border-top:1px solid var(--line);scroll-margin-top:64px}
+.case-head{display:grid;grid-template-columns:7fr 5fr;gap:72px;align-items:start}
+.case .no{font-size:14px;color:var(--accent);font-weight:700;margin-bottom:10px}
+.case h3{font-size:clamp(24px,3vw,34px);font-weight:700}
+.summary{margin-top:20px;max-width:34em}
+.facts{border-top:1px solid var(--ink)}
+.facts div{display:grid;grid-template-columns:72px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.facts dt{color:var(--mute)}
+
+.shots{display:grid;gap:36px 28px;margin-top:56px;align-items:start}
+.shots.g2{grid-template-columns:1fr 1fr}
+.shots.wide{grid-template-columns:7fr 5fr}
+.shots.g3{grid-template-columns:repeat(3,1fr)}
+.shots.lead1{grid-template-columns:7fr 5fr}
+.shots.lead1 .shot:first-child{grid-row:1 / span 2}
+.shots.offset{grid-template-columns:1fr 1fr}
+.shots.offset .shot:nth-child(2){margin-top:72px}
+.shot{margin:0}
+.shot button{display:block;width:100%;padding:0;border:1px solid var(--line);background:#fff;cursor:zoom-in}
+.shot button:hover{border-color:var(--ink)}
+.shot img{width:100%}
+.shot figcaption{margin-top:12px;font-size:14px;color:var(--mute);line-height:1.8}
+.shot figcaption b{display:block;color:var(--ink);font-weight:700;font-size:15px}
+
+.detail{margin-top:56px;border-top:1px solid var(--ink)}
+.detail div{display:grid;grid-template-columns:140px 1fr;gap:24px;padding:20px 0;border-bottom:1px solid var(--line)}
+.detail dt{font-weight:700;font-size:15px}
+.detail dd{max-width:42em;font-size:15px}
+
+/* approach */
+.steps{list-style:none;margin-top:8px;border-top:1px solid var(--ink)}
+.steps li{display:grid;grid-template-columns:48px 160px 1fr;gap:16px;padding:22px 0;border-bottom:1px solid var(--line)}
+.steps .no{color:var(--accent);font-weight:700}
+.steps b{font-weight:700}
+
+footer{padding:40px 0 56px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+footer a{text-decoration:underline;text-underline-offset:3px}
+
+/* lightbox */
+dialog{width:min(1120px,calc(100% - 28px));max-height:92vh;border:1px solid var(--ink);padding:0;background:var(--paper)}
+dialog::backdrop{background:rgba(20,19,17,.78)}
+.lb-head{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line);font-size:14px}
+.lb-head button{border:1px solid var(--ink);background:none;padding:4px 14px;font:inherit;font-size:13px;cursor:pointer}
+.lb-head button:hover{background:var(--ink);color:var(--paper)}
+dialog img{width:100%;max-height:calc(92vh - 62px);object-fit:contain;background:#fff}
+
+@media(max-width:820px){
+  :root{--gutter:20px}
+  header nav{gap:18px}
+  header nav a:nth-child(3){display:none}
+  .hero{padding:64px 0 48px}
+  .hero h1 br{display:none}
+  .meta div{grid-template-columns:1fr;gap:2px}
+  section.sec{padding:64px 0}
+  .two,.case-head{grid-template-columns:1fr;gap:32px}
+  .case{padding:64px 0 16px}
+  .shots,.shots.g2,.shots.wide,.shots.g3,.shots.lead1,.shots.offset{grid-template-columns:1fr;margin-top:40px}
+  .shots.offset .shot:nth-child(2){margin-top:0}
+  .shots.lead1 .shot:first-child{grid-row:auto}
+  .detail div{grid-template-columns:1fr;gap:4px}
+  .index a{grid-template-columns:36px 1fr;gap:4px 8px}
+  .index small{grid-column:2}
+  .steps li{grid-template-columns:36px 1fr;gap:2px 8px}
+  .steps li span{grid-column:2}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top">業務改善・Webアプリ制作</a>
+    <nav>
+      <a href="#about">自己紹介</a>
+      <a href="#works">制作事例</a>
+      <a href="#approach">進め方</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <h1>予約や帳票の手作業を、<br>使い続けられる仕組みにする。</h1>
+      <p class="lead">Google Apps Script とWebアプリで、予約・問診・帳票づくり・LINE連携・ファイル整理・SNS運用の仕組みを作ってきました。ここには6つの事例を、画面と、作るときに考えたことといっしょに載せています。</p>
+      <dl class="meta">
+        <div><dt>主な技術</dt><dd>Google Apps Script、スプレッドシート、LIFF、Python、Node.js</dd></div>
+        <div><dt>できること</dt><dd>業務の聞き取り、画面の設計、実装、操作の説明づくり</dd></div>
+        <div><dt>掲載画像</dt><dd>すべて匿名のデモデータに置き換えて撮影しています</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="sec" id="about">
+    <div class="wrap two">
+      <div>
+        <p class="label">自己紹介</p>
+        <h2>まず、いまの手順を<br>見せてもらいます。</h2>
+      </div>
+      <div class="prose">
+        <p>店舗や小規模な事業者の、予約管理・顧客管理・帳票づくりといった事務作業を、Google Apps Script とWebアプリで仕組みにしています。</p>
+        <p>打ち合わせでは、紙やスプレッドシートのままの現在の手順を見せてもらい、転記が起きている場所と、確認が止まっている場所を探します。作るものはそこから決めるので、最初はいつも小さなものです。使いながら直していきます。</p>
+        <p>個人情報や権限にかかわる仕事が多いため、掲載画像は匿名にして、鍵や設定IDが写る画面は載せていません。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="works">
+    <div class="wrap">
+      <p class="label">制作事例</p>
+      <h2>6つの事例</h2>
+      <p class="note">画像をクリックすると拡大します。企業名・個人名・連絡先・設定ID・URLは掲載していません。</p>
+      <ol class="index">
+        <li><a href="#case-1"><span class="no">01</span><b>整体院向け｜予約・問診・カルテ連携</b><small>GAS / スプレッドシート / HTML</small></a></li>
+        <li><a href="#case-2"><span class="no">02</span><b>作業完了報告書の入力とPDF化</b><small>GAS / Drive / PDF</small></a></li>
+        <li><a href="#case-3"><span class="no">03</span><b>LINEで完結する予約Webアプリ</b><small>LIFF / GAS / スプレッドシート</small></a></li>
+        <li><a href="#case-4"><span class="no">04</span><b>SNS投稿の生成・承認・分析</b><small>Python / AI API / X API</small></a></li>
+        <li><a href="#case-5"><span class="no">05</span><b>LINE連携のセットアップ支援</b><small>Node.js / Cloudflare / LINE</small></a></li>
+        <li><a href="#case-6"><span class="no">06</span><b>Google Driveの棚卸し・検索・整理</b><small>GAS / Drive / スプレッドシート</small></a></li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <article class="case" id="case-1">
+      <div class="case-head">
+        <div>
+          <p class="no">01</p>
+          <h3>整体院向け｜予約・問診・カルテ連携</h3>
+          <p class="summary">予約の入口から問診、予約管理シート、顧客別のカルテまでを、ひとつの流れにまとめました。来院する人の入力と、受付・施術者の確認を、同じ顧客IDでつなげています。</p>
+        </div>
+        <dl class="facts">
+          <div><dt>担当</dt><dd>業務整理・画面・GAS実装</dd></div>
+          <div><dt>使う人</dt><dd>来院者・受付・施術者</dd></div>
+          <div><dt>技術</dt><dd>GAS・スプレッドシート・HTML</dd></div>
+          <div><dt>流れ</dt><dd>予約入口 → 初回か再来かを判定 → 問診入力 → 予約管理シートに登録 → 顧客IDでカルテを確認</dd></div>
+        </dl>
+      </div>
+      <div class="shots g2">
+        <figure class="shot"><button type="button" data-src="screens/p01-01-entry.webp" data-title="予約・来院入口"><img src="screens/p01-01-entry.webp" width="1265" height="1030" alt="初回と再来を分けた予約入口の画面" loading="lazy" decoding="async"></button><figcaption><b>予約・来院入口</b>初回と2回目以降を、最初に分けた入口。</figcaption></figure>
+        <figure class="shot"><button type="button" data-src="screens/p01-02-intake.webp" data-title="問診フォーム"><img src="screens/p01-02-intake.webp" width="1265" height="1064" alt="問診フォームの入力画面" loading="lazy" decoding="async"></button><figcaption><b>問診フォーム</b>基本情報・希望日時・症状を、段階的に入力します。</figcaption></figure>
+        <figure class="shot"><button type="button" data-src="screens/p01-03-reservations.webp" data-title="予約管理シート"><img src="screens/p01-03-reservations.webp" width="1500" height="920" alt="スプレッドシートの予約管理画面" loading="lazy" decoding="async"></button><figcaption><b>予約管理シート</b>予約ID・顧客ID・希望日時・ステータス・カルテURLの一覧。</figcaption></figure>
+        <figure class="shot"><button type="button" data-src="screens/p01-04-customer-chart.webp" data-title="顧客別カルテ"><img src="screens/p01-04-customer-chart.webp" width="1500" height="920" alt="顧客別カルテの管理画面" loading="lazy" decoding="async"></button><figcaption><b>顧客別カルテ</b>基本情報・症状・次回の方針・来院履歴を、1人分まとめて確認。</figcaption></figure>
+      </div>
+      <dl class="detail">
+        <div><dt>課題</dt><dd>紙、フォーム、予約表、個別のカルテに情報が分かれていて、同じ内容を何度も転記・確認していました。</dd></div>
+        <div><dt>やったこと</dt><dd>入口で初回と再来を分け、来院者が自分に必要なフォームへ進めるようにしました。予約IDと顧客IDを軸にして、希望日時・症状・カルテのURLを同じ行にまとめ、氏名だけで探さなくてもつながる形にしています。</dd></div>
+        <div><dt>使い分け</dt><dd>受付は予約管理シートでステータスを更新し、施術者は顧客別カルテで今回の症状と過去の履歴を見ます。来院者側は入力項目を絞り、スタッフ側は一覧と詳細を分けました。</dd></div>
+      </dl>
+    </article>
+
+    <article class="case" id="case-2">
+      <div class="case-head">
+        <div>
+          <p class="no">02</p>
+          <h3>作業完了報告書の入力とPDF化</h3>
+          <p class="summary">現場の情報と作業内容を入力すると、提出用のレイアウトに反映されます。作成した履歴も残るので、報告書の書き方がばらつきにくい仕組みです。</p>
+        </div>
+        <dl class="facts">
+          <div><dt>担当</dt><dd>帳票設計・画面・GAS実装</dd></div>
+          <div><dt>使う人</dt><dd>現場担当・管理者</dd></div>
+          <div><dt>技術</dt><dd>GAS・Drive・PDF</dd></div>
+          <div><dt>流れ</dt><dd>現場情報 → 作業を選択 → 写真・特記事項 → A4プレビュー → PDF化・履歴保存</dd></div>
+        </dl>
+      </div>
+      <div class="shots wide">
+        <figure class="shot"><button type="button" data-src="screens/p02-01-create.webp" data-title="報告書の作成"><img src="screens/p02-01-create.webp" width="1440" height="1000" alt="作業完了報告書の作成画面" loading="lazy" decoding="async"></button><figcaption><b>報告書の作成</b>現場・作業・写真・特記事項を順に入力し、提出時の体裁を確認します。</figcaption></figure>
+        <figure class="shot"><button type="button" data-src="screens/p02-02-history.webp" data-title="作成履歴"><img src="screens/p02-02-history.webp" width="1280" height="846" alt="報告書の作成履歴の画面" loading="lazy" decoding="async"></button><figcaption><b>作成履歴</b>過去の提出先と現場を一覧で追えます。再確認や再作成に使います。</figcaption></figure>
+      </div>
+      <dl class="detail">
+        <div><dt>課題</dt><dd>案件ごとに転記とレイアウトの調整が必要で、表記も揺れていました。</dd></div>
+        <div><dt>やったこと</dt><dd>現場で確認する順に入力欄を並べ、入力しながらA4の仕上がりを見られるようにしました。作成日時・提出先・現場を履歴で一覧にして、過去の報告書を探しやすくしています。</dd></div>
+        <div><dt>掲載にあたって</dt><dd>設定IDや保存先のURLは載せていません。画像もデモの案件に置き換えています。</dd></div>
+      </dl>
+    </article>
+
+    <article class="case" id="case-3">
+      <div class="case-head">
+        <div>
+          <p class="no">03</p>
+          <h3>LINEで完結する予約Webアプリ</h3>
+          <p class="summary">メニューの選択から、日時、連絡先、確認までを4ステップにしました。スマートフォンで迷わず予約できることを優先しています。</p>
+        </div>
+        <dl class="facts">
+          <div><dt>担当</dt><dd>予約の流れ・画面・GAS実装</dd></div>
+          <div><dt>使う人</dt><dd>予約する人・店舗スタッフ</dd></div>
+          <div><dt>技術</dt><dd>LIFF・GAS・スプレッドシート</dd></div>
+          <div><dt>流れ</dt><dd>メニュー → 日付・時間 → 連絡先 → 内容確認 → 店舗へ通知</dd></div>
+        </dl>
+      </div>
+      <div class="shots g3">
+        <figure class="shot"><button type="button" data-src="screens/p03-01-menu.webp" data-title="メニュー選択"><img src="screens/p03-01-menu.webp" width="681" height="1015" alt="予約メニューの選択画面" loading="lazy" decoding="async"></button><figcaption><b>1　メニュー選択</b>内容と料金を見比べて選びます。</figcaption></figure>
+        <figure class="shot"><button type="button" data-src="screens/p03-02-date.webp" data-title="日時選択"><img src="screens/p03-02-date.webp" width="681" height="1026" alt="予約日時の選択画面" loading="lazy" decoding="async"></button><figcaption><b>2　日時選択</b>空きと予約済みを、表示で分けています。</figcaption></figure>
+        <figure class="shot"><button type="button" data-src="screens/p03-03-info.webp" data-title="連絡先入力"><img src="screens/p03-03-info.webp" width="681" height="1211" alt="予約者情報の入力画面" loading="lazy" decoding="async"></button><figcaption><b>3　連絡先入力</b>確認に必要な項目だけを入力します。</figcaption></figure>
+      </div>
+      <dl class="detail">
+        <div><dt>課題</dt><dd>トークでの往復で空き状況を確認していて、営業時間外の対応も発生していました。</dd></div>
+        <div><dt>やったこと</dt><dd>1画面で1つの判断にして、いま何ステップ目かが分かる表示にしました。予約できる時間・できない時間は、ボタンの状態で見分けられます。入力は、確認に必要な項目だけに絞りました。</dd></div>
+        <div><dt>運用</dt><dd>予約データはスプレッドシートに集まり、店舗側は同じ表を見れば確認できます。</dd></div>
+      </dl>
+    </article>
+
+    <article class="case" id="case-4">
+      <div class="case-head">
+        <div>
+          <p class="no">04</p>
+          <h3>SNS投稿の生成・承認・分析をまとめた運用画面</h3>
+          <p class="summary">AIが作った下書きをそのまま投稿せず、人が確認してから公開する運用です。投稿の待ち行列、投稿の状況、AIモデルの利用量までを、同じ画面で見られます。</p>
+        </div>
+        <dl class="facts">
+          <div><dt>担当</dt><dd>運用設計・画面・バックエンド</dd></div>
+          <div><dt>使う人</dt><dd>SNS運用担当・承認者</dd></div>
+          <div><dt>技術</dt><dd>Python・AI API・X API</dd></div>
+          <div><dt>流れ</dt><dd>AIが下書き → 品質チェック → 人が承認 → 予約・投稿 → 結果とコストを確認</dd></div>
+        </dl>
+      </div>
+      <div class="shots lead1">
+        <figure class="shot"><button type="button" data-src="screens/p05-01-dashboard.webp" data-title="運用ダッシュボード"><img src="screens/p05-01-dashboard.webp" width="1280" height="900" alt="SNS運用ダッシュボードの画面" loading="lazy" decoding="async"></button><figcaption><b>運用ダッシュボード（デモアカウント）</b>いまの状態と、次にやることを一画面で確認します。</figcaption></figure>
+        <figure class="shot"><button type="button" data-src="screens/p05-02-queue.webp" data-title="投稿キュー"><img src="screens/p05-02-queue.webp" width="1280" height="900" alt="SNS投稿キューの画面" loading="lazy" decoding="async"></button><figcaption><b>投稿キュー</b>下書き・承認待ち・予約を整理して表示します。</figcaption></figure>
+        <figure class="shot"><button type="button" data-src="screens/p05-03-cost.webp" data-title="AIモデルとコスト"><img src="screens/p05-03-cost.webp" width="1280" height="900" alt="AIモデルと利用コストの管理画面" loading="lazy" decoding="async"></button><figcaption><b>AIモデルとコスト</b>利用量とモデルの設定を表示します。</figcaption></figure>
+      </div>
+      <dl class="detail">
+        <div><dt>課題</dt><dd>投稿の作成・承認・予約・分析が別々になっていて、いまどの状態か分かりにくくなっていました。</dd></div>
+        <div><dt>やったこと</dt><dd>AIの下書きは、必ず確認の列を通すようにしました。状態は、下書き・承認待ち・予約済み・完了・失敗に分けています。投稿に失敗したときは成功扱いにせず、原因を確認して再実行に戻れます。</dd></div>
+        <div><dt>費用の見え方</dt><dd>使うAIモデルと利用量を画面で確認でき、品質と費用のバランスを調整する材料にしています。</dd></div>
+      </dl>
+    </article>
+
+    <article class="case" id="case-5">
+      <div class="case-head">
+        <div>
+          <p class="no">05</p>
+          <h3>非エンジニア向けLINE連携のセットアップ支援</h3>
+          <p class="summary">LINE公式アカウントの準備から、Cloudflare、Webhookの確認までを9ステップに分けました。専門用語だけに頼らず、いまの位置と次の操作を案内します。</p>
+        </div>
+        <dl class="facts">
+          <div><dt>担当</dt><dd>導入の流れ・画面・実装</dd></div>
+          <div><dt>使う人</dt><dd>店舗の担当者・導入を代行する人</dd></div>
+          <div><dt>技術</dt><dd>Node.js・Cloudflare・LINE</dd></div>
+          <div><dt>流れ</dt><dd>事前診断 → 店舗情報 → LINE公式の確認 → 認証・Cloudflare → Webhookとテスト</dd></div>
+        </dl>
+      </div>
+      <div class="shots g3">
+        <figure class="shot"><button type="button" data-src="screens/p06-01-diagnosis.webp" data-title="事前診断"><img src="screens/p06-01-diagnosis.webp" width="1280" height="900" alt="LINE連携の事前診断の画面" loading="lazy" decoding="async"></button><figcaption><b>1　事前診断</b>持っているアカウントを確認して、最短の手順を判断します。</figcaption></figure>
+        <figure class="shot"><button type="button" data-src="screens/p06-02-store.webp" data-title="店舗基本情報"><img src="screens/p06-02-store.webp" width="1280" height="900" alt="店舗基本情報の入力画面" loading="lazy" decoding="async"></button><figcaption><b>2　店舗基本情報（匿名デモ）</b>安全な識別子を自動で作ります。</figcaption></figure>
+        <figure class="shot"><button type="button" data-src="screens/p06-03-line.webp" data-title="LINEの確認"><img src="screens/p06-03-line.webp" width="1280" height="900" alt="LINE公式アカウントの確認画面" loading="lazy" decoding="async"></button><figcaption><b>3　LINEの確認</b>次に開く画面と、確認する項目を案内します。</figcaption></figure>
+      </div>
+      <dl class="detail">
+        <div><dt>課題</dt><dd>複数のサービスにまたがる初期設定は、非エンジニアには「いま何をしているのか」が分かりにくい作業です。</dd></div>
+        <div><dt>やったこと</dt><dd>作業を9ステップに分け、完了した数と残りを表示します。最初に持っているアカウントを診断して、不要な説明を省いた最短の順番を出します。店舗名から安全な識別子を自動で作り、名前の付け間違いを防ぎます。</dd></div>
+        <div><dt>掲載にあたって</dt><dd>トークンや設定IDが出る画面は載せていません。</dd></div>
+      </dl>
+    </article>
+
+    <article class="case" id="case-6">
+      <div class="case-head">
+        <div>
+          <p class="no">06</p>
+          <h3>Google Driveの棚卸し・検索・整理ツール</h3>
+          <p class="summary">Driveを一度スキャンしてファイル台帳を作り、更新日時・種類・親フォルダを一覧にします。サイドバーから名前で検索したり、種類別のシートに整理したりできる、探す時間を減らすためのGASツールです。</p>
+        </div>
+        <dl class="facts">
+          <div><dt>担当</dt><dd>整理のルール・画面・GAS実装</dd></div>
+          <div><dt>使う人</dt><dd>Drive管理者・事務担当</dd></div>
+          <div><dt>技術</dt><dd>GAS・Drive・スプレッドシート</dd></div>
+          <div><dt>流れ</dt><dd>対象範囲を設定 → 差分または全件をスキャン → ファイル台帳に登録 → 種類別に整理 → 名前で検索して開く</dd></div>
+        </dl>
+      </div>
+      <div class="shots offset">
+        <figure class="shot"><button type="button" data-src="screens/p07-01-overview.webp" data-title="ファイル台帳とスキャン操作"><img src="screens/p07-01-overview.webp" width="1500" height="1196" alt="Google Driveのファイル台帳とスキャン操作の画面" loading="lazy" decoding="async"></button><figcaption><b>ファイル台帳とスキャン操作（匿名デモ）</b>差分スキャン、全件再同期、種類別整理を使い分けます。ファイルIDとURLは非表示にしています。</figcaption></figure>
+        <figure class="shot"><button type="button" data-src="screens/p07-02-search.webp" data-title="ファイル名の検索"><img src="screens/p07-02-search.webp" width="1500" height="920" alt="Google Driveのファイル名検索の結果画面" loading="lazy" decoding="async"></button><figcaption><b>ファイル名の検索（匿名デモ）</b>「レポート」などで検索し、種類・親フォルダ・更新日を見て、元のファイルへ移動します。</figcaption></figure>
+      </div>
+      <dl class="detail">
+        <div><dt>課題</dt><dd>ファイルが増えるほど、名前・種類・保存場所を目で探す時間が増えていました。</dd></div>
+        <div><dt>やったこと</dt><dd>更新日時・名前・種類・オーナー・親フォルダの8列を、台帳にそろえました。通常は新規・更新分を最大20件ずつ取り込み、必要なときだけ最大500件の全件再同期を実行します。初期値は「自分が所有するファイルのみ」で、共有ファイルを意図せず大量に登録しないようにしています。</dd></div>
+        <div><dt>運用</dt><dd>Docs・Sheets・PDF・画像・その他に自動で分け、夜間の自動スキャン、重複行の掃除、設定シートの保護まで含めています。</dd></div>
+      </dl>
+    </article>
+  </div>
+
+  <section class="sec" id="approach">
+    <div class="wrap two">
+      <div>
+        <p class="label">進め方</p>
+        <h2>小さく作って、<br>使いながら直す。</h2>
+      </div>
+      <ol class="steps">
+        <li><span class="no">01</span><b>現状を見る</b><span>いま使っている紙・フォーム・表と、手順を見せてもらいます。誰が何を入力し、誰が確認しているかを書き出します。</span></li>
+        <li><span class="no">02</span><b>小さく作る</b><span>一つの転記、一つの確認から仕組みにします。最初から大きなシステムにはしません。</span></li>
+        <li><span class="no">03</span><b>使いながら直す</b><span>現場で使ってもらい、入力項目や画面を調整します。権限、個人情報、APIキー、失敗したときの戻り方まで考えます。</span></li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>業務改善・Webアプリ制作の制作事例です。掲載の画面は、すべて匿名のデモデータです。</p>
+    <p style="margin-top:10px"><a href="https://agarieyrn-create.github.io/">制作サイト一覧へ</a></p>
+  </div>
+</footer>
+
+<dialog id="lightbox" aria-label="画像の拡大表示">
+  <div class="lb-head"><strong id="lbTitle"></strong><button type="button" id="lbClose">閉じる</button></div>
+  <img id="lbImage" alt="">
+</dialog>
+
+<script>
+(function(){
+  var dlg=document.getElementById('lightbox'),img=document.getElementById('lbImage'),ttl=document.getElementById('lbTitle');
+  if(!dlg.showModal)return;
+  document.querySelectorAll('.shot button').forEach(function(b){
+    b.addEventListener('click',function(){
+      img.src=b.dataset.src;img.alt=b.querySelector('img').alt;ttl.textContent=b.dataset.title;dlg.showModal();
+    });
+  });
+  document.getElementById('lbClose').addEventListener('click',function(){dlg.close()});
+  dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+})();
+</script>
+</body>
+</html>
