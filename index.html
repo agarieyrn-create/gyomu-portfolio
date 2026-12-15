@@ -143,7 +143,14 @@ h1,h2,h3{line-break:strict;text-wrap:balance;overflow-wrap:anywhere}
 a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:720px){.pf-path{justify-content:flex-start;gap:5px 16px;font-size:14px}.pf-path a:has(img){width:100%}.pf-path a img{width:25%;max-width:100px}h1,h2,h3{word-break:normal}html{scroll-padding-top:80px}}
 </style>
-</head>
+<style>
+.pf-path{background:#eef4f5;color:#163849;padding:clamp(18px,3vw,38px) 5%;gap:10px clamp(22px,5vw,90px);font-weight:700}
+.pf-path a:not(.pf-home){font-size:clamp(14px,1.35vw,18px);min-height:48px;line-height:1.6;letter-spacing:.025em}
+.pf-path a img{width:clamp(90px,11vw,160px);}
+.pf-path a:focus-visible,.pf-home:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+@media(max-width:720px){.pf-path{gap:6px 18px}.pf-path a img{width:23%;max-width:78px}.pf-path a:not(.pf-home){font-size:14px}.pf-path a:has(img)+a:has(img){padding-top:8px;border-top:1px solid #8884}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important;transition:none!important}html{scroll-behavior:auto!important}}
+</style></head>
 <body>
 <header>
   <div class="wrap">
@@ -160,7 +167,7 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
   <section class="hero">
     <div class="wrap">
       <h1><span>予約や帳票の手作業を、</span><br><span>使い続けられる</span><span>仕組みにする。</span></h1>
-      <p class="lead">Google Apps Script とWebアプリで、予約・問診・帳票づくり・LINE連携・ファイル整理・SNS運用の仕組みを作ってきました。ここには6つの事例を、画面と、作るときに考えたことといっしょに載せています。</p>
+      <p class="lead">「予約表に同じ内容を何度も打つ」「現場のメモを事務所で報告書に書き直す」。こうした手作業を、入力から確認まで一つにつなげます。</p>
       <a class="line-contact" href="https://line.me/R/ti/p/@876zyeok" target="_blank" rel="noopener noreferrer">公式LINEで相談する ↗</a>
       <dl class="meta">
         <div><dt>主な技術</dt><dd>Google Apps Script、スプレッドシート、LIFF、Python、Node.js</dd></div>
@@ -169,9 +176,9 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
       </dl>
     </div>
   </section>
-<div class="pf-path"><a href="#case-2"><img src="screens/p02-01-create.webp" alt="" loading="lazy" decoding="async">報告書の入力とPDF出力 →</a>
-<a href="#case-1"><img src="screens/p01-01-entry.webp" alt="" loading="lazy" decoding="async">予約と問診の流れ →</a>
-<a class="pf-home" href="https://agarieyrn-create.github.io/#work-gyomu-portfolio">← 制作実績一覧に戻る</a></div>
+<div class="pf-path"><a href="#case-2"><img src="screens/p02-01-create.webp" alt="" loading="lazy" decoding="async">現場で入力 → 報告書をPDF化</a>
+<a href="#case-1"><img src="screens/p01-01-entry.webp" alt="" loading="lazy" decoding="async">予約受付 → 問診とカルテ管理</a>
+</div>
 
 
   <section class="sec" id="about">
